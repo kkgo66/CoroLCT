@@ -1,0 +1,20 @@
+stage: association
+seeds: [42, 123, 2027]
+initial_checkpoint: runs/detector/seed_42/best.pt
+data:
+  root: data
+  train_manifest: manifests/association_train.jsonl
+  val_manifest: manifests/association_val.jsonl
+  expected_train_pairs: 14417
+  expected_val_pairs: 3606
+  image_size: 512
+training:
+  epochs: 30
+  batch_size: 2
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  gradient_clip: 10.0
+  workers: 4
+  device: cuda:0
+  seed: 42
+  output_dir: runs/association

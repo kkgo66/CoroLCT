@@ -1,0 +1,27 @@
+stage: transport
+seeds: [42, 123, 2027]
+initial_checkpoint: runs/association/seed_42/best.pt
+data:
+  root: data
+  train_manifest: manifests/clinical_train_cases.jsonl
+  val_manifest: manifests/clinical_val_cases.jsonl
+  expected_train_cases: 210
+  expected_val_cases: 90
+  image_size: 512
+  max_train_views: 4
+  max_val_views: 0
+training:
+  epochs: 40
+  batch_size: 1
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  gradient_clip: 10.0
+  workers: 4
+  device: cuda:0
+  seed: 42
+  output_dir: runs/transport
+evaluation:
+  ap_confidence_threshold: 0.001
+  confidence_threshold: 0.25
+  nms_iou_threshold: 0.50
+  iou_threshold: 0.50

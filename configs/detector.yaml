@@ -1,0 +1,30 @@
+stage: detector
+seeds: [42, 123, 2027]
+model:
+  num_classes: 1
+  yolo_cfg: yolov8s-obb.yaml
+  pretrained_weights: yolov8s-obb.pt
+  match_dim: 96
+  temperature: 0.07
+  fine_window: 5
+data:
+  root: data
+  train_manifest: manifests/detector_train.jsonl
+  val_manifest: manifests/clinical_val_single_view.jsonl
+  expected_train_images: 3028
+  image_size: 512
+training:
+  epochs: 60
+  batch_size: 8
+  learning_rate: 0.0005
+  weight_decay: 0.0005
+  gradient_clip: 10.0
+  workers: 6
+  device: cuda:0
+  seed: 42
+  output_dir: runs/detector
+evaluation:
+  ap_confidence_threshold: 0.001
+  confidence_threshold: 0.25
+  nms_iou_threshold: 0.50
+  iou_threshold: 0.50

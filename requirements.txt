@@ -1,0 +1,5 @@
+torch==2.9.0
+ultralytics==8.4.41
+opencv-python==4.11.0.86
+numpy==1.26.4
+PyYAML==6.0.2
