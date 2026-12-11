@@ -5,11 +5,11 @@ This directory contains the de-identified 200-case multicenter multi-view corona
 ## Overview
 
 - **Cases:** 200 de-identified patient cases (`case_0001` – `case_0200`)
-- **Views:** 538 end-diastolic angiographic projections (`512 x 512` 8-bit grayscale PNG)
-- **Views per case:** 2 to 7 views (mean `2.69` views/case)
-- **Coronary territories:** 143 `LCA` cases and 57 `RCA` cases (each case groups views from one coronary territory)
-- **Clinical centers:** 4 anonymized centers (`Center_A`: 54, `Center_B`: 66, `Center_C`: 64, `Center_D`: 16)
-- **Stenosis annotations:** 1,060 oriented bounding boxes (OBB) across the 538 views, provided in both JSONL (`xywhr` + 4-corner polygon) and YOLO-OBB `.txt` formats
+- **Views:** 536 end-diastolic angiographic projections (`512 x 512` 8-bit grayscale PNG)
+- **Views per case:** 2 to 7 views (mean `2.68` views/case)
+- **Coronary territories:** 149 `LCA` cases and 51 `RCA` cases (each case groups views from one coronary territory)
+- **Clinical centers:** 4 anonymized centers (`Center_A`: 107, `Center_B`: 53, `Center_C`: 24, `Center_D`: 16)
+- **Stenosis annotations:** 1,000 oriented bounding boxes (OBB) across the 536 views, provided in both JSONL (`xywhr` + 4-corner polygon) and YOLO-OBB `.txt` formats
 - **Acquisition geometry:** Per-view C-arm projection geometry parameters stored in both `manifests/cases_200.jsonl` and `metadata/view_geometry.csv`
 
 All patient identifiers, institution names, acquisition dates, and image metadata chunks have been removed.
@@ -23,7 +23,7 @@ benchmark_200/
 │   └── cases_200.jsonl         # Case-level multi-view manifest with OBB annotations and per-view geometry
 ├── metadata/
 │   ├── cases_summary.csv       # Case-level statistics (200 rows)
-│   └── view_geometry.csv       # View-level C-arm acquisition geometry table (538 rows)
+│   └── view_geometry.csv       # View-level C-arm acquisition geometry table (536 rows)
 ├── images/
 │   └── case_0001/
 │       ├── view_01.png
@@ -107,7 +107,7 @@ Each row corresponds to one angiographic view and provides:
 | `distance_source_to_detector_mm` | X-ray source-to-detector distance (DSD, mm) |
 | `distance_source_to_patient_mm` | X-ray source-to-patient distance (DSP, mm) |
 | `magnification_factor` | Radiographic magnification ratio (`DSD / DSP`) |
-| `pixel_spacing_mm` | Imager pixel spacing (`IPS0`, mm/pixel; provided for 526 views) |
+| `pixel_spacing_mm` | Imager pixel spacing (`IPS0`, mm/pixel; provided for 524 views) |
 | `dicom_resolution` | Original DICOM matrix size (`512` or `1024`) |
 
 These per-view projection parameters allow researchers to construct projection matrices, estimate epipolar geometry, or perform multi-view registration and 3D reconstruction using their own pipelines.
